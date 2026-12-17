@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reconciling SEC Form D and Form D/A Amendments | US Startup Funding Playbooks</title>
+  <meta name="description" content="How to avoid double-counted venture capital totals when analyzing initial Form D filings and subsequent Form D/A amendments." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/sft-logo.png" alt="US Startup Funding Playbooks" />
+        <span>US Startup Funding Playbooks</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html" class="">Overview</a>
+<a href="../playbooks/gtm-territory-scoring.html" class="">GTM Scoring</a>
+<a href="../playbooks/recruiting-headcount-signals.html" class="">Recruiting Signals</a>
+<a href="../playbooks/venture-benchmarking-data-sources.html" class="">Source Comparison</a>
+<a href="../playbooks/ai-agent-mcp-automation.html" class="">AI & MCP</a>
+<a href="../playbooks/amendment-reconciliation-guide.html" class="active">Form D vs D/A</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    
+<article class="article">
+  <span class="badge">Playbook 05 | Data Hygiene & Compliance</span>
+  <h1>Form D vs Form D/A Amendments: Avoiding Double-Counted Capital in Private Market Models</h1>
+  <div class="meta">Updated December 2026 | Audience: Financial Analysts, Data Scientists, Venture Ops</div>
+
+  <p>One of the most common mistakes when analyzing raw SEC EDGAR Form D exports is summing the <code>totalAmountSold</code> field across every filing row in a calendar year. Because Regulation D requires issuers to file annual amendments for ongoing offerings and material-change amendments when offering terms shift, a single financing round frequently generates two, three, or more Form D/A records over 12 to 24 months.</p>
+
+  <h2>Why Naive Sums Overstate Venture Capital Volume</h2>
+  <p>Suppose an operating startup files an initial Form D (<code>D</code>) in March reporting $4M sold out of a $6M offering. In September, the company closes an additional $2M and files an amendment (<code>D/A</code>) reporting $6M total sold. The cumulative capital raised is $6M, not $10M. A naive SQL sum across raw filings would inflate the round by 66%.</p>
+
+  <h2>Three Rules for Accurate Amendment Reconciliation</h2>
+  <ol>
+    <li><strong>Join on Central Index Key (CIK):</strong> Legal company names occasionally shift punctuation or corporate suffixes (for example, LLC to Inc.). Always anchor issuer history on the 10-digit SEC CIK first.</li>
+    <li><strong>Group by Offering Date and Filing Type:</strong> Distinguish initial notices (<code>D</code>) from subsequent amendments (<code>D/A</code>) that share the same date of first sale.</li>
+    <li><strong>Compute Incremental Deltas:</strong> When tracking monthly or quarterly capital inflows, subtract the prior amendment cumulative amount sold from the latest amendment rather than adding both totals together.</li>
+  </ol>
+
+  <h2>Inspecting Reconciled Filings Without Writing Custom Parsers</h2>
+  <p>Every business day, <a href="https://startupfundingtracker.com/filings">StartupFundingTracker</a> tags initial Form D notices and Form D/A amendments cleanly alongside issuer CIK, industry group, and offering figures so finance, recruiting, and GTM teams can verify whether a company is announcing a brand-new round or updating an ongoing raise. Return to the <a href="../index.html">Playbooks Overview</a> or explore the live <a href="https://startupfundingtracker.com/">StartupFundingTracker homepage</a> to inspect recent US filings.</p>
+</article>
+
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <span>Operational playbooks for analyzing daily US SEC Form D startup funding notices.</span>
+      <span>
+        Live directory: <a href="https://startupfundingtracker.com/">StartupFundingTracker</a> |
+        <a href="https://startupfundingtracker.com/filings">Daily Filings</a> |
+        <a href="https://startupfundingtracker.com/docs/api">API Docs</a> |
+        <a href="https://startupfundingtracker.com/mcp">MCP Server</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

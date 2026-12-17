@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connecting AI Coding Agents to SEC Form D via MCP | US Startup Funding Playbooks</title>
+  <meta name="description" content="How engineering teams wire daily read-only US startup funding queries into Antigravity, Claude Code, Cursor, Codex, and OpenClaw." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/sft-logo.png" alt="US Startup Funding Playbooks" />
+        <span>US Startup Funding Playbooks</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html" class="">Overview</a>
+<a href="../playbooks/gtm-territory-scoring.html" class="">GTM Scoring</a>
+<a href="../playbooks/recruiting-headcount-signals.html" class="">Recruiting Signals</a>
+<a href="../playbooks/venture-benchmarking-data-sources.html" class="">Source Comparison</a>
+<a href="../playbooks/ai-agent-mcp-automation.html" class="active">AI & MCP</a>
+<a href="../playbooks/amendment-reconciliation-guide.html" class="">Form D vs D/A</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    
+<article class="article">
+  <span class="badge">Playbook 04 | Developer & AI Workflows</span>
+  <h1>Wiring Daily Startup Funding Alerts Into AI Coding Agents via MCP</h1>
+  <div class="meta">Updated December 2026 | Audience: AI Engineers, GTM Builders, Technical Founders</div>
+
+  <p>Model Context Protocol (MCP) lets AI assistants and coding environments invoke structured external tools instead of relying on stale training weights or brittle web scraping. For teams building market research copilots, outbound prospecting agents, or venture sourcing briefs, connecting an MCP server backed by daily SEC Form D data removes hours of repetitive glue code.</p>
+
+  <h2>What an MCP-Connected Funding Workflow Looks Like</h2>
+  <p>Rather than exporting CSVs manually every morning, an analyst or developer can configure the <a href="https://startupfundingtracker.com/mcp">StartupFundingTracker MCP server</a> inside Antigravity, Claude Code, Cursor, Codex, or OpenClaw and run natural-language queries backed by live read-only endpoints:</p>
+  <ul>
+    <li><strong>Daily Sector Briefings:</strong> Ask your agent to list US Technology or Biotechnology startups that filed Form D notices over the last three business days with at least $5M sold.</li>
+    <li><strong>Company Verification:</strong> Look up a specific prospect by legal name or CIK to confirm its latest Form D filing date, federal exemption, and total offering size before a sales call.</li>
+    <li><strong>Leadership Cross-Checks:</strong> Pull listed executive officers, directors, and promoters for a cohort of newly capitalized companies in a target state.</li>
+  </ul>
+
+  <h2>Combining MCP With Programmatic API Pipelines</h2>
+  <p>MCP excels at ad-hoc research, interactive briefings, and agent-driven account prep. When you need deterministic nightly syncs into PostgreSQL, Snowflake, dbt, or a CRM webhook, pair MCP with direct JSON calls documented in the <a href="https://startupfundingtracker.com/docs/api">StartupFundingTracker API reference</a>. Using the same underlying normalized schema across both interactive agents and scheduled ETL jobs ensures your analysts and your CRM always agree on filing dates and dollar amounts.</p>
+
+  <div class="callout">
+    <strong>Design Principle:</strong> Keep agent tool calls read-only and scoped to specific date windows or industry filters so LLM context stays compact and factual.
+  </div>
+
+  <p>Next in this series: <a href="amendment-reconciliation-guide.html">Reconciling Form D and Form D/A Amendments -></a></p>
+</article>
+
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <span>Operational playbooks for analyzing daily US SEC Form D startup funding notices.</span>
+      <span>
+        Live directory: <a href="https://startupfundingtracker.com/">StartupFundingTracker</a> |
+        <a href="https://startupfundingtracker.com/filings">Daily Filings</a> |
+        <a href="https://startupfundingtracker.com/docs/api">API Docs</a> |
+        <a href="https://startupfundingtracker.com/mcp">MCP Server</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

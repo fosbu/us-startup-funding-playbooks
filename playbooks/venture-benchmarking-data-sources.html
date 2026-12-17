@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comparing Startup Funding Data Sources | US Startup Funding Playbooks</title>
+  <meta name="description" content="Side-by-side comparison of raw SEC EDGAR XML, press feeds, legacy databases, and daily Form D trackers." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/sft-logo.png" alt="US Startup Funding Playbooks" />
+        <span>US Startup Funding Playbooks</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html" class="">Overview</a>
+<a href="../playbooks/gtm-territory-scoring.html" class="">GTM Scoring</a>
+<a href="../playbooks/recruiting-headcount-signals.html" class="">Recruiting Signals</a>
+<a href="../playbooks/venture-benchmarking-data-sources.html" class="active">Source Comparison</a>
+<a href="../playbooks/ai-agent-mcp-automation.html" class="">AI & MCP</a>
+<a href="../playbooks/amendment-reconciliation-guide.html" class="">Form D vs D/A</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    
+<article class="article">
+  <span class="badge">Playbook 03 | Market Intelligence</span>
+  <h1>Comparing SEC EDGAR XML, Press Feeds, Enterprise Databases, and Daily Form D Trackers</h1>
+  <div class="meta">Updated December 2026 | Audience: VC Analysts, Market Researchers, Data Engineers</div>
+
+  <p>Choosing a private market funding data source involves clear tradeoffs between speed, completeness, noise filtering, and budget. Teams often combine two sources: a fast primary regulatory feed for early discovery and a historical database for multi-year cap table context.</p>
+
+  <figure class="figure">
+    <img src="../assets/visual-source-comparison.png" alt="Comparison of Startup Funding Data Sources" />
+    <figcaption>Side-by-side comparison across latency, operating company filtering, developer access, and pricing structure.</figcaption>
+  </figure>
+
+  <h2>Detailed Breakdown of the Four Options</h2>
+  <table>
+    <thead>
+      <tr><th>Source Type</th><th>Primary Strength</th><th>Main Limitation</th><th>Best Fit</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Raw SEC EDGAR XML</td><td>Authoritative primary filings directly from <a href="https://www.sec.gov/edgar/searchedgar/companysearch">SEC EDGAR</a></td><td>Mixes operating startups with hedge funds and SPVs; requires custom XML parsing</td><td>Quantitative funds with dedicated data engineering staff</td></tr>
+      <tr><td>Press & News Feeds</td><td>Narrative context, founder quotes, and lead investor names</td><td>Weeks or months delayed; misses quiet seed and extension rounds entirely</td><td>PR monitoring and late-stage brand tracking</td></tr>
+      <tr><td>Legacy Enterprise Databases</td><td>Deep historical profiles and global non-US coverage</td><td>Manual curation lag and five-figure annual seat contracts</td><td>Large institutional funds and corporate M&A teams</td></tr>
+      <tr><td>Daily Form D Trackers (<a href="https://startupfundingtracker.com/">StartupFundingTracker</a>)</td><td>Updated every business day, operating startups separated from funds, web + CSV + JSON API + MCP</td><td>Focused on US SEC Regulation D filings rather than non-US jurisdictions</td><td>B2B sales teams, US VC scouts, recruiters, and AI builders</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Why Quiet Rounds Matter Most</h2>
+  <p>Many high-growth B2B and deep-tech startups deliberately stay in stealth during their Seed and Series A rounds. They never issue a press release and do not submit their raise to media outlets. However, when raising from US investors under Regulation D, they still file Form D with the SEC. Tracking structured daily Form D notices surfaces these quiet rounds on the same business day they appear on EDGAR.</p>
+
+  <p>Developers who want to ingest this filtered stream directly into internal warehouses can inspect endpoint schemas in the <a href="https://startupfundingtracker.com/docs/api">StartupFundingTracker API documentation</a>.</p>
+
+  <p>Next in this series: <a href="ai-agent-mcp-automation.html">Connecting AI Coding Agents via MCP -></a></p>
+</article>
+
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <span>Operational playbooks for analyzing daily US SEC Form D startup funding notices.</span>
+      <span>
+        Live directory: <a href="https://startupfundingtracker.com/">StartupFundingTracker</a> |
+        <a href="https://startupfundingtracker.com/filings">Daily Filings</a> |
+        <a href="https://startupfundingtracker.com/docs/api">API Docs</a> |
+        <a href="https://startupfundingtracker.com/mcp">MCP Server</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GTM Territory Scoring Using SEC Form D | US Startup Funding Playbooks</title>
+  <meta name="description" content="How B2B sales ops teams filter operating startups and score newly funded US accounts using daily SEC Form D filings." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/sft-logo.png" alt="US Startup Funding Playbooks" />
+        <span>US Startup Funding Playbooks</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html" class="">Overview</a>
+<a href="../playbooks/gtm-territory-scoring.html" class="active">GTM Scoring</a>
+<a href="../playbooks/recruiting-headcount-signals.html" class="">Recruiting Signals</a>
+<a href="../playbooks/venture-benchmarking-data-sources.html" class="">Source Comparison</a>
+<a href="../playbooks/ai-agent-mcp-automation.html" class="">AI & MCP</a>
+<a href="../playbooks/amendment-reconciliation-guide.html" class="">Form D vs D/A</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    
+<article class="article">
+  <span class="badge">Playbook 01 | Revenue Operations</span>
+  <h1>How B2B Sales Ops Teams Score Newly Funded US Accounts Using SEC Form D</h1>
+  <div class="meta">Updated December 2026 | Audience: RevOps, SDR Leaders, GTM Engineers</div>
+
+  <p>Most outbound teams rely on press announcements or legacy data aggregators to detect new capital raises. By the time a funding story appears in mainstream tech media, dozens of competing vendors have already flooded the company inbox. Daily SEC Form D filings offer an earlier, primary-source alternative because issuers generally file within 15 days of their first sale of securities under Regulation D.</p>
+
+  <p>The catch is signal-to-noise ratio. Roughly half of raw filings on <a href="https://www.sec.gov/edgar/searchedgar/companysearch">SEC EDGAR</a> belong to hedge funds, real estate syndicates, feeder funds, and SPVs rather than operating software, hardware, or healthcare companies. A repeatable GTM scoring workflow starts with pre-filtered operating startup records from the <a href="https://startupfundingtracker.com/filings">StartupFundingTracker daily filings directory</a>.</p>
+
+  <figure class="figure">
+    <img src="../assets/visual-b2b-signal-dashboard.png" alt="B2B Account Signal Dashboard" />
+    <figcaption>Filtering daily Form D records by operating industry, capital raised, and state before pushing accounts into CRM territory queues.</figcaption>
+  </figure>
+
+  <h2>Step 1: Separate Operating Startups From Investment Vehicles</h2>
+  <p>Before any account enters HubSpot or Salesforce, exclude pooled investment funds and non-operating shells. Look for operating industry groups such as Technology, Biotechnology, Health Care, Commercial, Energy, and Telecommunications. Filtering at ingestion prevents sales reps from wasting outreach on passive capital vehicles with zero employee headcount.</p>
+
+  <h2>Step 2: Apply a Three-Factor Territory Score</h2>
+  <p>High-performing RevOps teams score each qualifying Form D filing across three objective dimensions rather than treating every raise equally:</p>
+  <table>
+    <thead>
+      <tr><th>Dimension</th><th>Form D Field</th><th>Scoring Rule Example</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Budget Capacity</td><td>Total Offering Amount & Amount Sold</td><td>+30 points for $2M to $25M sold; +20 points for $25M+ expansion rounds</td></tr>
+      <tr><td>Territory Fit</td><td>Issuer Primary State & City</td><td>Route CA, NY, MA, TX, and WA issuers directly to regional account executives</td></tr>
+      <tr><td>Freshness & Stage</td><td>Filing Type (`D` vs `D/A`)</td><td>Prioritize initial `D` notices and first-time amendments showing net new capital sold</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Step 3: Enrich Decision Makers and Trigger Outreach</h2>
+  <p>Item 3 of every Form D filing lists executive officers, directors, and promoters associated with the issuer. Matching those legal names alongside the issuer name lets GTM teams identify the right founder, CEO, or finance leader without guessing. Teams with automated pipelines can pull these normalized records every business day through the <a href="https://startupfundingtracker.com/docs/api">StartupFundingTracker API</a> or export clean CSV batches for immediate upload.</p>
+
+  <div class="callout">
+    <strong>Operational Tip:</strong> Avoid generic congratulatory templates that mention SEC filing numbers awkwardly. Reference the company product category, operational scaling challenges typical of that capital band, and a concrete outcome your team delivers.
+  </div>
+
+  <p>Next in this series: <a href="recruiting-headcount-signals.html">Post-Round Recruiting & Agency Targeting -></a></p>
+</article>
+
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <span>Operational playbooks for analyzing daily US SEC Form D startup funding notices.</span>
+      <span>
+        Live directory: <a href="https://startupfundingtracker.com/">StartupFundingTracker</a> |
+        <a href="https://startupfundingtracker.com/filings">Daily Filings</a> |
+        <a href="https://startupfundingtracker.com/docs/api">API Docs</a> |
+        <a href="https://startupfundingtracker.com/mcp">MCP Server</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
